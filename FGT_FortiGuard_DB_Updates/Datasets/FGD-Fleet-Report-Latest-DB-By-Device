@@ -1,0 +1,265 @@
+select
+  serial_number,
+  argMax(device_name, tuple(log_time, receive_time, message)) as latest_device_name,
+  from_dtime(max(log_time)) as last_version_update,
+  argMax(appdb, tuple(log_time, receive_time, message)) as latest_appdb,
+  argMax(dnsbot, tuple(log_time, receive_time, message)) as latest_dnsbot,
+  argMax(uwdb, tuple(log_time, receive_time, message)) as latest_uwdb,
+  argMax(wapp, tuple(log_time, receive_time, message)) as latest_wapp,
+  argMax(macdb, tuple(log_time, receive_time, message)) as latest_macdb,
+  argMax(aven, tuple(log_time, receive_time, message)) as latest_aven,
+  argMax(virdb, tuple(log_time, receive_time, message)) as latest_virdb,
+  argMax(etdb, tuple(log_time, receive_time, message)) as latest_etdb,
+  argMax(exdb, tuple(log_time, receive_time, message)) as latest_exdb,
+  argMax(avai, tuple(log_time, receive_time, message)) as latest_avai,
+  argMax(idsen, tuple(log_time, receive_time, message)) as latest_idsen,
+  argMax(fldb, tuple(log_time, receive_time, message)) as latest_fldb,
+  argMax(idsdb, tuple(log_time, receive_time, message)) as latest_idsdb,
+  argMax(idsetdb, tuple(log_time, receive_time, message)) as latest_idsetdb,
+  argMax(idsurldb, tuple(log_time, receive_time, message)) as latest_idsurldb,
+  argMax(fmwpdb, tuple(log_time, receive_time, message)) as latest_fmwpdb,
+  argMax(isdb, tuple(log_time, receive_time, message)) as latest_isdb,
+  argMax(iot_detec, tuple(log_time, receive_time, message)) as latest_iot_detec,
+  argMax(geoip, tuple(log_time, receive_time, message)) as latest_geoip,
+  argMax(ffdb_mini, tuple(log_time, receive_time, message)) as latest_ffdb_mini,
+  argMax(ffdb_std, tuple(log_time, receive_time, message)) as latest_ffdb_std,
+  argMax(ffdb_full, tuple(log_time, receive_time, message)) as latest_ffdb_full,
+  argMax(certdb, tuple(log_time, receive_time, message)) as latest_certdb,
+  argMax(mmdb, tuple(log_time, receive_time, message)) as latest_mmdb,
+  argMax(sfas, tuple(log_time, receive_time, message)) as latest_sfas,
+  argMax(mcdb, tuple(log_time, receive_time, message)) as latest_mcdb,
+  argMax(alci, tuple(log_time, receive_time, message)) as latest_alci,
+  argMax(anphipats, tuple(log_time, receive_time, message)) as latest_anphipats,
+  argMax(incasb, tuple(log_time, receive_time, message)) as latest_incasb
+from
+  ###(
+    select
+      devid as serial_number,
+      devname as device_name,
+      dtime as log_time,
+      itime as receive_time,
+      coalesce(msg, '') as message,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])appdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as appdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])dnsbot[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as dnsbot,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])uwdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as uwdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])wapp[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as wapp,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])macdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as macdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])aven[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as aven,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])virdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as virdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])etdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as etdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])exdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as exdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])avai[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as avai,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])idsen[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as idsen,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])fldb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as fldb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])idsdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as idsdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])idsetdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as idsetdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])idsurldb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as idsurldb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])fmwpdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as fmwpdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])isdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as isdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])iot_detec[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as iot_detec,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])geoip[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as geoip,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])ffdb_mini[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as ffdb_mini,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])ffdb_std[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as ffdb_std,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])ffdb_full[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as ffdb_full,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])certdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as certdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])mmdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as mmdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])sfas[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as sfas,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])mcdb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as mcdb,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])alci[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as alci,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])anphipats[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as anphipats,
+      nullIf(
+        extract(
+          lower(coalesce(msg, '')),
+          '(?:^|[[:space:]])incasb[(]([0-9]+(?:[.][0-9]+)+)[)]'
+        ),
+        ''
+      ) as incasb
+    from
+      $log
+    where
+      $filter
+      and subtype = 'system'
+      and logid_to_int(logid) = 41000
+      and match(
+        lower(coalesce(msg, '')),
+        '(^|[[:space:]])[a-z0-9_]+[(][0-9]+([.][0-9]+)+[)]'
+      )
+      /*SkipSTART*/
+    order by
+      log_time desc,
+      serial_number asc
+      /*SkipEND*/
+  )### as updates
+group by
+  serial_number
+order by
+  latest_device_name asc,
+  serial_number asc
