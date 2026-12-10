@@ -15,7 +15,7 @@ The report helps administrators compare database versions across their FortiGate
 
 | File / Directory | Description |
 | --- | --- |
-| [FortiGuard_Fleet_Update_and_Database_Status_Report.dat](./FortiGuard_Fleet_Update_and_Database_Status_Report.dat) | Native FortiAnalyzer report file, including the report layout, charts and datasets. |
+| [FortiGuard_Update_and_Database_Status_Report.dat](./FortiGuard_Update_and_Database_Status_Report.dat) | Native FortiAnalyzer report file, including the report layout, charts and datasets. |
 | [Sample_Report.pdf](./Sample_Report.pdf) | Sample of the generated report. |
 | [Datasets](./Datasets/) | Individual SQL dataset definitions for reference, testing and customization. |
 
@@ -48,7 +48,7 @@ A single event can contain multiple package versions, so the package counts can 
 
 ## Import the report into FortiAnalyzer
 
-1. Open the [report DAT file](./FortiGuard_Fleet_Update_and_Database_Status_Report.dat) in GitHub and use **Download raw file** to save it locally.
+1. Open the [report DAT file](./FortiGuard_Update_and_Database_Status_Report.dat) in GitHub and use **Download raw file** to save it locally.
 2. Log in to FortiAnalyzer and select the ADOM containing the relevant FortiGate devices.
 3. Navigate to **Reports > Report Definitions > All Reports**.
 4. Open **More > Import**.
