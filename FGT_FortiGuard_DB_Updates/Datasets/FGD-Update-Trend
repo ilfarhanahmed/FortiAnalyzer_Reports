@@ -1,0 +1,22 @@
+select
+  toDate(from_dtime(event_dtime)) as update_date,
+  count() as successful_events
+from
+  ###(
+    select
+      dtime as event_dtime
+    from
+      $log
+    where
+      $filter
+      and subtype = 'system'
+      and logid_to_int(logid) = 41000
+      /*SkipSTART*/
+    order by
+      event_dtime desc
+      /*SkipEND*/
+  )### as updates
+group by
+  update_date
+order by
+  update_date asc
