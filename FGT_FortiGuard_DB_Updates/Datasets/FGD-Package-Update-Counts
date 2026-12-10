@@ -1,0 +1,278 @@
+select
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])appdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_appdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])wapp[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_wapp,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])incasb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_incasb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])dnsbot[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_dnsbot,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])uwdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_uwdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])macdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_macdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])ffdb_mini[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_ffdb_mini,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])ffdb_std[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_ffdb_std,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])ffdb_full[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_ffdb_full,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])geoip[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_geoip,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])iot_detec[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_iot_detec,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])aven[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_aven,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])virdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_virdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])etdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_etdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])exdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_exdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])avai[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_avai,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])fldb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_fldb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])mmdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_mmdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])idsen[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_idsen,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])idsdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_idsdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])idsetdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_idsetdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])idsurldb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_idsurldb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])fmwpdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_fmwpdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])isdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_isdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])certdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_certdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])mcdb[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_mcdb,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])anphipats[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_anphipats,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])sfas[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_sfas,
+  sum(
+    case
+      when match(
+        update_message,
+        '(?:^|[[:space:]])alci[(][0-9]+([.][0-9]+)+[)]'
+      ) then 1
+      else 0
+    end
+  ) as updates_alci
+from
+  ###(
+    select
+      dtime as event_dtime,
+      lower(coalesce(msg, '')) as update_message
+    from
+      $log
+    where
+      $filter
+      and subtype = 'system'
+      and logid_to_int(logid) = 41000
+      /*SkipSTART*/
+    order by
+      event_dtime desc
+      /*SkipEND*/
+  )### as updates
