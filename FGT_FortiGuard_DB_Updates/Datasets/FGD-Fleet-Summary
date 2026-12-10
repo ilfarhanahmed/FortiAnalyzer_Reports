@@ -1,0 +1,12 @@
+select
+  uniqExact(serial_number) as reporting_devices,
+  count() as successful_update_events,
+  uniqExactArray(event_packages) as package_types_observed
+from ###(
+  select dtime as event_dtime, devid as serial_number, arrayDistinct(extractAll(lower(coalesce(msg, '')), '(?:^|[[:space:]])([a-z0-9_]+)[(][0-9]+(?:[.][0-9]+)+[)]')) as event_packages
+  from $log
+  where $filter
+    and subtype = 'system'
+    and logid_to_int(logid) = 41000
+  /*SkipSTART*/ order by event_dtime desc /*SkipEND*/
+)### as updates
