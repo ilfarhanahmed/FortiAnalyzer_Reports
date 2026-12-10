@@ -1,0 +1,16 @@
+select
+  serial_number,
+  argMax(event_device, tuple(event_dtime, receive_time)) as device_name,
+  from_dtime(max(event_dtime)) as last_success,
+  intDiv(greatest(toInt64(toUnixTimestamp(now())) - toInt64(max(event_dtime)), 0), 3600) as age_hours,
+  if(age_hours >= 48, 'Review', 'Recent') as status
+from ###(
+  select dtime as event_dtime, itime as receive_time, devid as serial_number, devname as event_device
+  from $log
+  where $filter
+    and subtype = 'system'
+    and logid_to_int(logid) = 41000
+  /*SkipSTART*/ order by event_dtime desc /*SkipEND*/
+)### as updates
+group by serial_number
+order by last_success asc, serial_number asc
