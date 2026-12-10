@@ -1,4 +1,4 @@
-# Report on FortiGuard Database Versions and Update History for FortiGate Devices
+# FortiGuard Database Update and Version Report for FortiGates
 
 A custom FortiAnalyzer (FAZ) report for monitoring FortiGuard database updates across FortiGate devices. It provides historical package versions, the latest observed version of each package per device, and an overview of successful update activity.
 
