@@ -1,0 +1,21 @@
+select
+  server_row.1 as update_server,
+  server_row.2 as update_events,
+  round(100.0 * server_row.2 / all_events, 2) as event_pct
+from (
+  select arrayJoin(groupArray(tuple(server_address, server_events))) as server_row,
+    sum(server_events) as all_events
+  from (
+    select server_address, count() as server_events
+    from ###(
+  select dtime as event_dtime, coalesce(nullIf(extract(coalesce(msg, ''), '(?:^|[[:space:]])from[[:space:]]+([^[:space:]]+)'), ''), 'Unknown') as server_address
+  from $log
+  where $filter
+    and subtype = 'system'
+    and logid_to_int(logid) = 41000
+  /*SkipSTART*/ order by event_dtime desc /*SkipEND*/
+)### as updates
+    group by server_address
+  ) as server_counts
+) as server_totals
+order by update_events desc, update_server asc
